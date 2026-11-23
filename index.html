@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/goremise-admin/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoRemise Admin Console — Verification & Platform Governance">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="GoRemise Admin">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>GoRemise Admin — لوحة إدارة GoRemise</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F8F5F0;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    #goremise-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #F8F5F0 65%, #EFE9DF 100%);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #goremise-loader.gr-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .gr-orbit-stage {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gr-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(194, 77, 44, 0.12);
+      border-top-color: #C24D2C;
+      border-right-color: #F7B731;
+      animation: gr-spin 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+
+    .gr-ring-inner {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-bottom-color: rgba(13, 107, 88, 0.55);
+      animation: gr-spin-rev 1.8s linear infinite;
+    }
+
+    .gr-logo-badge {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      border-radius: 22px;
+      box-shadow: 0 14px 32px rgba(26, 23, 21, 0.18), 0 4px 10px rgba(194, 77, 44, 0.14);
+      animation: gr-breathe 2.1s ease-in-out infinite;
+      overflow: hidden;
+      background: #1A1715;
+    }
+
+    .gr-logo-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gr-wordmark {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .gr-brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #1C1917;
+    }
+
+    .gr-brand span {
+      color: #C24D2C;
+    }
+
+    .gr-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #FFFDF9;
+      background: linear-gradient(135deg, #1C1917, #342B26);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .gr-subtitle {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #78716C;
+    }
+
+    .gr-bar-track {
+      margin-top: 20px;
+      width: 156px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.08);
+      overflow: hidden;
+    }
+
+    .gr-bar-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C24D2C, #F7B731, #0D6B58);
+      animation: gr-slide 1.35s ease-in-out infinite;
+    }
+
+    @keyframes gr-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes gr-spin-rev {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes gr-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    @keyframes gr-slide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="goremise-loader" role="status" aria-live="polite" aria-label="Loading GoRemise Admin">
+    <div class="gr-orbit-stage">
+      <div class="gr-ring-outer"></div>
+      <div class="gr-ring-inner"></div>
+      <div class="gr-logo-badge">
+        <img src="icons/Icon-192.png" alt="GoRemise Logo" />
+      </div>
+    </div>
+    <div class="gr-wordmark">
+      <div class="gr-brand">Go<span>Remise</span></div>
+      <div class="gr-pill">Admin</div>
+    </div>
+    <div class="gr-subtitle">جاري تحميل لوحة الإدارة...</div>
+    <div class="gr-bar-track">
+      <div class="gr-bar-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var dismissed = false;
+      function dismissLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        var el = document.getElementById('goremise-loader');
+        if (!el) return;
+        el.classList.add('gr-hidden');
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 460);
+      }
+
+      window.addEventListener('flutter-first-frame', dismissLoader, { once: true });
+
+      var observer = new MutationObserver(function () {
+        if (document.querySelector('flutter-view, flt-glass-pane')) {
+          setTimeout(dismissLoader, 250);
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      // Safety fallback so loader can never stick forever
+      setTimeout(dismissLoader, 15000);
+    })();
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
