@@ -33108,6 +33108,8 @@ if(B.c.n(q,"LAST_SUPER_ADMIN"))return"\u0644\u0627 \u064a\u0645\u0643\u0646 \u06
 if(B.c.n(q,"REASON_REQUIRED")||B.c.n(q,"REASON_CODE_REQUIRED"))return"\u064a\u0631\u062c\u0649 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0642\u0628\u0644 \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629."
 if(B.c.n(q,"CARD_NUMBER_REQUIRED"))return"\u064a\u0631\u062c\u0649 \u0625\u062f\u062e\u0627\u0644 \u0631\u0642\u0645 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0637\u0627\u0644\u0628 (Matricule) \u0642\u0628\u0644 \u0627\u0644\u0642\u0628\u0648\u0644."
 if(B.c.n(q,"CARD_ALREADY_VERIFIED"))return"\u0647\u0630\u0647 \u0627\u0644\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u062c\u0627\u0645\u0639\u064a\u0629 \u0645\u0648\u062b\u0651\u0642\u0629 \u0645\u0633\u0628\u0642\u0627\u064b \u0644\u062d\u0633\u0627\u0628 \u0637\u0627\u0644\u0628 \u0622\u062e\u0631."
+if(B.c.n(q,"CARD_SUSPENDED_FRAUD_HOLD"))return"\u0631\u0642\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u062c\u0627\u0645\u0639\u064a\u0629 \u0647\u0630\u0627 \u0645\u062d\u0638\u0648\u0631 \u0648\u0645\u0631\u062a\u0628\u0637 \u0628\u062d\u0633\u0627\u0628 \u0637\u0627\u0644\u0628 \u0645\u0648\u0642\u0648\u0641 \u0628\u0633\u0628\u0628 \u0645\u062e\u0627\u0644\u0641\u0629 \u0646\u0632\u0627\u0647\u0629."
+if(B.c.n(q,"REDEMPTION_ALREADY_VOIDED"))return"\u0647\u0630\u0647 \u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0629 \u0645\u0644\u063a\u0627\u0629 \u0645\u0633\u0628\u0642\u0627\u064b \u0648\u0644\u0627 \u064a\u0645\u0643\u0646 \u062a\u0639\u062f\u064a\u0644 \u0645\u0628\u0627\u0644\u063a\u0647\u0627."
 if(B.c.n(q,"NOTE_REQUIRED"))return'\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0645\u0644\u0627\u062d\u0638\u0629 \u062a\u0648\u0636\u064a\u062d\u064a\u0629 \u0639\u0646\u062f \u0627\u062e\u062a\u064a\u0627\u0631 \u0633\u0628\u0628 "\u0622\u062e\u0631".'
 if(B.c.n(q,"ALREADY_ADMIN"))return"\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064a\u062f \u0645\u0633\u062c\u0651\u0644 \u0628\u0627\u0644\u0641\u0639\u0644 \u0643\u0639\u0636\u0648 \u0625\u062f\u0627\u0631\u0629."
 if(B.c.n(q,"ADMIN_ROLE_MODULE_NOT_AVAILABLE"))return"\u0647\u0630\u0627 \u0627\u0644\u062f\u0648\u0631 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0628\u0639\u062f \u0644\u0623\u0646 \u0648\u062d\u062f\u062a\u0647 \u0644\u0645 \u062a\u064f\u0637\u0644\u0642. \u0627\u062e\u062a\u0631 \u062f\u0648\u0631\u0627\u064b \u0645\u0641\u0639\u0651\u0644\u0627\u064b."
@@ -98099,7 +98101,7 @@ A.ui.prototype={}
 A.yn.prototype={
 J(a){var s=null,r=A.Pv(s,s,s,s,B.a7q),q=this.c
 q=q==null?s:"GoException: "+q.a
-return A.iF(r,s,A.cQ(A.ba(A.b([A.asR(q==null?"page not found":q,s,s),A.cO(!1,B.a6S,s,s,s,s,s,s,new A.alk(a),s,s)],t.p),B.v,B.jr,B.o),s,s),s)}}
+return A.iF(r,s,A.cQ(A.ba(A.b([A.asR(q==null?"page not found":q,s,s),A.cO(!1,B.a6U,s,s,s,s,s,s,new A.alk(a),s,s)],t.p),B.v,B.jr,B.o),s,s),s)}}
 A.alk.prototype={
 $0(){return A.kM(this.a).lp("/",null)},
 $S:0}
@@ -106919,7 +106921,7 @@ m=q.y
 if(m!=null){s=this.b
 B.b.M(n,A.b([B.bj,B.a6X,A.asR(A.a0x(m,s.b,s.a),r,r)],o))}q=q.z
 if(q!=null){m=this.b
-B.b.M(n,A.b([B.bj,B.a6R,A.asR(A.a0x(q,m.b,m.a),r,r)],o))}q=A.cx(A.zn(A.ba(n,B.a2,B.m,B.a0),r,B.a7,r,r,B.ap),r,520)
+B.b.M(n,A.b([B.bj,B.a6T,A.asR(A.a0x(q,m.b,m.a),r,r)],o))}q=A.cx(A.zn(A.ba(n,B.a2,B.m,B.a0),r,B.a7,r,r,B.ap),r,520)
 return A.ff(A.b([A.cO(!1,B.Ew,r,r,r,r,r,r,new A.az4(a),r,r)],o),q,!1,p)},
 $S:71}
 A.az4.prototype={
@@ -108093,8 +108095,10 @@ s=A.Y(s,n,n,n,n,n,n,n)
 r=o.c
 q=t.p
 p=A.b([A.d2(!1,r,B.NV,n,n,n,5,2,!1,n,n,B.L,n,n)],q)
-if(m==="resolved"&&o.d.w==="verified"){m=o.a
-p.push(new A.D0(m.a,new A.aDt(m,b),B.a6T,B.a6V,B.ad,n))}m=A.cx(A.ba(p,B.v,B.m,B.a0),n,440)
+if(m==="resolved"){m=o.d.w
+m=m!=="suspended"&&m!=="deleted"}else m=!1
+if(m){m=o.a
+p.push(new A.D0(m.a,new A.aDt(m,b),B.a6R,B.a6Q,B.ad,n))}m=A.cx(A.ba(p,B.v,B.m,B.a0),n,440)
 return A.ff(A.b([A.cO(!1,B.b4,n,n,n,n,n,n,new A.aDu(a),n,n),A.dv(!1,B.os,B.k,n,n,n,n,n,new A.aDv(o.a,a,r),n,n)],q),m,!1,s)},
 $S:61}
 A.aDt.prototype={
@@ -108426,7 +108430,7 @@ o=A.b([A.aTb("\u0627\u0644\u0633\u062c\u0644 ("+J.bk(m.as)+")"),A.aTb("\u0627\u0
 if(m.z)s=B.c1
 else{n=m.Q
 s=n!=null?A.cQ(A.ba(A.b([A.Y(n,l,l,l,l,B.hP,l,l),B.ae,A.dv(!1,B.dq,B.k,l,l,l,l,l,m.gXZ(),l,l)],p),B.v,B.m,B.a0),l,l):new A.Il(r,A.b([m.agy(s),m.agA(),m.agh()],p),l)}return A.iF(l,B.c2,new A.bo(B.bM,A.ba(A.b([q,B.ae,new A.Ik(o,r,B.ag,B.ag,B.P,l),B.bk,A.cf(s,1)],p),B.b8,B.m,B.o),l),l)},
-agy(a){var s=this,r=null,q=t.p,p=A.cq(A.b([A.cf(A.d2(!1,r,B.Og,r,r,r,1,r,!1,new A.aF2(s),r,B.L,r,r),1),B.cr,new A.RO(B.a6U,s.x,new A.aF3(s),r)],q),B.v,B.m,B.o,0),o=a.length
+agy(a){var s=this,r=null,q=t.p,p=A.cq(A.b([A.cf(A.d2(!1,r,B.Og,r,r,r,1,r,!1,new A.aF2(s),r,B.L,r,r),1),B.cr,new A.RO(B.a6V,s.x,new A.aF3(s),r)],q),B.v,B.m,B.o,0),o=a.length
 return A.ba(A.b([p,B.ae,A.cf(o===0?B.Iv:A.tT(new A.aF4(s,a),o,r,new A.aF5()),1)],q),B.v,B.m,B.o)},
 agA(){if(J.es(this.at))return B.Iq
 return A.tT(new A.aF9(this),J.bk(this.at),null,new A.aFa())},
@@ -114655,8 +114659,8 @@ B.a6r=new A.aB("\u0644\u0627 \u062a\u0648\u062c\u062f \u062d\u0627\u0644\u0627\u
 B.Iu=new A.fC(B.U,null,null,B.a6r,null)
 B.a6l=new A.aB("\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0624\u0633\u0633\u0627\u062a \u0645\u0637\u0627\u0628\u0642\u0629.",null,null,null,null,null,null,null,null,null)
 B.Iv=new A.fC(B.U,null,null,B.a6l,null)
-B.a6Q=new A.aB("\u0644\u0627 \u062a\u0648\u062c\u062f \u062a\u0630\u0627\u0643\u0631 \u062f\u0639\u0645 \u062d\u0627\u0644\u064a\u0627\u064b",null,null,null,null,null,null,null,null,null)
-B.Iw=new A.fC(B.U,null,null,B.a6Q,null)
+B.a6S=new A.aB("\u0644\u0627 \u062a\u0648\u062c\u062f \u062a\u0630\u0627\u0643\u0631 \u062f\u0639\u0645 \u062d\u0627\u0644\u064a\u0627\u064b",null,null,null,null,null,null,null,null,null)
+B.Iw=new A.fC(B.U,null,null,B.a6S,null)
 B.id=new A.hf(0,"close")
 B.ie=new A.hf(1,"error")
 B.lj=new A.hf(2,"join")
@@ -117862,12 +117866,12 @@ B.a6K=new A.aB("\u062d\u062c\u0632 15 \u062f",null,null,null,null,null,null,null
 B.a6L=new A.aB("\u062f\u0639\u0648\u0629 \u0645\u0634\u0631\u0641",null,null,null,null,null,null,null,null,null)
 B.a6M=new A.aB("Page Not Found",null,B.eh,null,null,null,null,null,null,null)
 B.a6P=new A.aB("\u062a\u062d\u0642\u064a\u0642\u0627\u062a \u0627\u0644\u0646\u0632\u0627\u0647\u0629",null,null,null,null,null,null,null,null,null)
-B.a6R=new A.aB("\u0628\u0639\u062f \u0627\u0644\u062a\u063a\u064a\u064a\u0631:",null,B.eh,null,null,null,null,null,null,null)
-B.a6S=new A.aB("Home",null,null,null,null,null,null,null,null,null)
+B.a6Q=new A.aB("\u064a\u0645\u0646\u0639 \u0627\u0644\u0637\u0627\u0644\u0628 \u0645\u0646 \u0625\u0639\u0627\u062f\u0629 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0628\u0637\u0627\u0642\u0629 \u0623\u0648 \u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0644\u0644\u0627\u0644\u062a\u0641\u0627\u0641 \u0639\u0644\u0649 \u0627\u0644\u062d\u0638\u0631.",null,null,null,null,null,null,null,null,null)
+B.a6R=new A.aB("\u062a\u0639\u0644\u064a\u0642 \u062a\u0648\u062b\u064a\u0642 \u0627\u0644\u0637\u0627\u0644\u0628 \u0646\u0647\u0627\u0626\u064a\u0627\u064b \u0648\u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0648\u0627\u0644\u0645\u0643\u0627\u0641\u0622\u062a",null,null,null,null,null,null,null,null,null)
+B.a6T=new A.aB("\u0628\u0639\u062f \u0627\u0644\u062a\u063a\u064a\u064a\u0631:",null,B.eh,null,null,null,null,null,null,null)
+B.a6U=new A.aB("Home",null,null,null,null,null,null,null,null,null)
 B.hQ=new A.aB("\u062a\u062d\u062f\u064a\u062b",null,null,null,null,null,null,null,null,null)
-B.a6T=new A.aB("\u0633\u062d\u0628 \u062a\u0648\u062b\u064a\u0642 \u0627\u0644\u0637\u0627\u0644\u0628 \u0648\u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0646\u0634\u0637\u0629",null,null,null,null,null,null,null,null,null)
-B.a6U=new A.aB("\u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0645\u0624\u0631\u0634\u0641\u0629",null,null,null,null,null,null,null,null,null)
-B.a6V=new A.aB("\u0627\u0633\u062a\u0639\u0645\u0644\u0647 \u0641\u0642\u0637 \u0628\u0639\u062f \u062a\u0623\u0643\u064a\u062f \u0627\u0644\u062a\u0632\u0648\u064a\u0631 \u0623\u0648 \u0625\u0633\u0627\u0621\u0629 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645.",null,null,null,null,null,null,null,null,null)
+B.a6V=new A.aB("\u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0645\u0624\u0631\u0634\u0641\u0629",null,null,null,null,null,null,null,null,null)
 B.a6W=new A.aB("\u0627\u0644\u0633\u064a\u0627\u0642",null,null,null,null,null,null,null,null,null)
 B.a6X=new A.aB("\u0642\u0628\u0644 \u0627\u0644\u062a\u063a\u064a\u064a\u0631:",null,B.eh,null,null,null,null,null,null,null)
 B.a6Y=new A.aB("\u0631\u062f",null,null,null,null,null,null,null,null,null)
